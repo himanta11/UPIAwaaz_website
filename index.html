@@ -1,0 +1,3099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Optimization -->
+    <title>UPIAwaaz – Pocket SoundBox for UPI Payment Voice Alerts</title>
+    <meta name="description" content="Turn your Android phone into a Pocket SoundBox with UPIAwaaz. Get instant voice alerts for successful UPI payments without extra SoundBox hardware.">
+    <meta name="keywords" content="UPI SoundBox, UPI voice alert app, UPI payment voice alert, Phone SoundBox, payment announcement app, UPI payment notification app, UPI voice notification, SoundBox alternative, UPI merchant app">
+    
+    <!-- OpenGraph Metadata -->
+    <meta property="og:title" content="UPIAwaaz – Pocket SoundBox for UPI Payment Voice Alerts">
+    <meta property="og:description" content="Get instant voice alerts for successful UPI payments directly from your phone. No extra hardware rent.">
+    <meta property="og:type" content="website">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Design System Tokens - Webflow Style */
+        :root {
+            /* Chromatic Palette */
+            --color-primary: #080808;
+            --color-on-primary: #ffffff;
+            --color-ink: #080808;
+            --color-ink-strong: #222222;
+            --color-body: #363636;
+            --color-body-mid: #5a5a5a;
+            --color-mute: #898989;
+            --color-mute-soft: #ababab;
+            --color-hairline: #d8d8d8;
+            --color-canvas: #ffffff;
+            --color-canvas-soft: #fafafa;
+            
+            /* Five-stop Chromatic Accents */
+            --accent-purple: #7a3dff;
+            --accent-pink: #ed52cb;
+            --accent-blue: #3b89ff;
+            --accent-blue-deep: #006acc;
+            --accent-blue-info: #146ef5;
+            --accent-orange: #ff6b00;
+            --accent-green: #00d722;
+            --accent-yellow: #ffae13;
+            --accent-red: #ee1d36;
+
+            /* Soft backgrounds for tags/cards */
+            --accent-purple-soft: #f5f0ff;
+            --accent-pink-soft: #fef0fc;
+            --accent-blue-soft: #eaf3ff;
+            --accent-orange-soft: #fff1e5;
+            --accent-green-soft: #e5fbe7;
+            --accent-red-soft: #ffebee;
+            
+            /* Border Radii */
+            --radius-none: 0px;
+            --radius-xs: 2px;
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-full: 9999px;
+            
+            /* Spacing Scale (4px base) */
+            --space-xxs: 2px;
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 12px;
+            --space-lg: 16px;
+            --space-xl: 20px;
+            --space-2xl: 24px;
+            --space-3xl: 32px;
+            --space-4xl: 48px;
+            --space-5xl: 64px;
+            --space-6xl: 96px;
+
+            /* Layout constraints */
+            --container-width: 1200px;
+            
+            /* Transitions */
+            --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Base Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--color-canvas);
+            color: var(--color-body);
+            line-height: 1.6;
+            letter-spacing: -0.01em;
+            overflow-x: hidden;
+        }
+
+        /* Typography Helper Classes */
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--color-ink);
+            font-weight: 600;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        .display-xxl {
+            font-size: clamp(2.5rem, 5vw, 4.5rem); /* 40px - 72px */
+            line-height: 1.05;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+        }
+
+        .display-xl {
+            font-size: clamp(2rem, 4vw, 3.5rem); /* 32px - 56px */
+            line-height: 1.1;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+        }
+
+        .display-lg {
+            font-size: clamp(1.75rem, 3.5vw, 2.75rem); /* 28px - 44px */
+            line-height: 1.15;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .display-md {
+            font-size: clamp(1.5rem, 2.5vw, 2rem); /* 24px - 32px */
+            font-weight: 600;
+            letter-spacing: -0.015em;
+        }
+
+        .display-sm {
+            font-size: 1.25rem; /* 20px */
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        .eyebrow {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-purple);
+            margin-bottom: var(--space-md);
+            display: inline-block;
+        }
+
+        .body-lg {
+            font-size: clamp(1.1rem, 1.5vw, 1.25rem); /* 17.6px - 20px */
+            font-weight: 400;
+            color: var(--color-body);
+            line-height: 1.6;
+        }
+
+        .body-md {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--color-body);
+        }
+
+        .body-sm {
+            font-size: 14px;
+            color: var(--color-body-mid);
+        }
+
+        /* Layout Primitives */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 var(--space-2xl);
+            width: 100%;
+        }
+
+        section {
+            padding: var(--space-5xl) 0;
+            border-bottom: 1px solid var(--color-hairline);
+        }
+
+        .section-header {
+            max-width: 680px;
+            margin-bottom: var(--space-4xl);
+        }
+
+        .section-header.center {
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header h2 {
+            margin-top: var(--space-xs);
+            margin-bottom: var(--space-md);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-4xl);
+            align-items: center;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-3xl);
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-2xl);
+        }
+
+        /* Common Components */
+        .button-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--color-primary);
+            color: var(--color-on-primary);
+            font-size: 16px;
+            font-weight: 500;
+            padding: 14px 28px;
+            border: 1px solid var(--color-primary);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            text-align: center;
+            height: 48px;
+        }
+
+        .button-primary:hover {
+            background-color: var(--accent-blue-deep);
+            border-color: var(--accent-blue-deep);
+        }
+
+        .button-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--color-canvas);
+            color: var(--color-ink);
+            font-size: 16px;
+            font-weight: 500;
+            padding: 14px 28px;
+            border: 1px solid var(--color-hairline);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            text-align: center;
+            height: 48px;
+        }
+
+        .button-secondary:hover {
+            border-color: var(--color-primary);
+            background-color: var(--color-canvas-soft);
+        }
+
+        .badge-info {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--accent-blue-info);
+            color: var(--color-on-primary);
+            font-size: 12px;
+            font-weight: 600;
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            line-height: 1;
+        }
+
+        .badge-info-soft {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--accent-blue-soft);
+            color: var(--accent-blue-info);
+            font-size: 12px;
+            font-weight: 600;
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            line-height: 1;
+            border: 1px solid rgba(20, 110, 245, 0.15);
+        }
+
+        .card {
+            background-color: var(--color-canvas);
+            border: 1px solid var(--color-hairline);
+            border-radius: var(--radius-md);
+            padding: var(--space-3xl);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            border-color: var(--color-ink);
+            box-shadow: 0 12px 32px rgba(8, 8, 8, 0.04);
+            transform: translateY(-2px);
+        }
+
+        /* Sticky Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--color-hairline);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            text-decoration: none;
+            color: var(--color-ink);
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .logo-tag {
+            font-size: 11px;
+            background-color: var(--color-primary);
+            color: var(--color-on-primary);
+            padding: 2px 6px;
+            border-radius: var(--radius-xs);
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2xl);
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--color-body-mid);
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover {
+            color: var(--color-ink);
+        }
+
+        .nav-cta {
+            margin-left: var(--space-md);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: var(--space-xs);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            background-color: var(--color-canvas);
+            overflow: hidden;
+            padding-top: var(--space-6xl);
+            padding-bottom: var(--space-6xl);
+        }
+
+        .hero-text-area {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xl);
+        }
+
+        .hero-headline-wrapper h1 {
+            margin-top: var(--space-sm);
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+            margin-bottom: var(--space-sm);
+        }
+
+        .hero-trust-bullets {
+            display: flex;
+            gap: var(--space-lg);
+            flex-wrap: wrap;
+        }
+
+        .trust-bullet {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--color-body-mid);
+            font-weight: 500;
+        }
+
+        .trust-bullet svg {
+            color: var(--accent-green);
+        }
+
+        /* Hero Interactive Phone Collage */
+        .hero-visual-area {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-merchant-card {
+            width: 100%;
+            aspect-ratio: 4/3;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--color-hairline);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-merchant-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-merchant-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(8,8,8,0) 40%, rgba(8,8,8,0.5) 100%);
+            z-index: 3;
+        }
+
+        /* Sound waves around floating phone */
+        .sound-wave-container {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .sound-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200px;
+            height: 200px;
+            margin-top: -100px;
+            margin-left: -100px;
+            border: 2px solid var(--accent-purple);
+            border-radius: 50%;
+            opacity: 0;
+            animation: sound-pulse 3s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+        }
+
+        .sound-ring:nth-child(2) {
+            animation-delay: 1s;
+            border-color: var(--accent-blue);
+        }
+
+        .sound-ring:nth-child(3) {
+            animation-delay: 2s;
+            border-color: var(--accent-green);
+        }
+
+        @keyframes sound-pulse {
+            0% { transform: scale(0.6); opacity: 0; }
+            30% { opacity: 0.4; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+
+        /* Floating notification overlay */
+        .notification-popup {
+            position: absolute;
+            top: 40px;
+            left: -20px;
+            width: 290px;
+            background-color: rgba(255, 255, 255, 0.98);
+            border-radius: 12px;
+            padding: 12px 16px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.02);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 10;
+            animation: notification-bounce 4s ease-in-out infinite;
+        }
+
+        @keyframes notification-bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(5px) scale(0.98); }
+        }
+
+        .notif-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            background-color: #5b21b6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .notif-content {
+            flex: 1;
+        }
+
+        .notif-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--color-ink);
+            margin-bottom: 2px;
+        }
+
+        .notif-text {
+            font-size: 13px;
+            font-weight: 600;
+            color: #059669;
+        }
+
+        /* Voice Speak Bubble on Floating Phone */
+        .voice-bubble {
+            position: absolute;
+            bottom: 40px;
+            right: -20px;
+            width: 260px;
+            background-color: var(--color-primary);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+            box-shadow: 0 16px 32px rgba(8,8,8,0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+            z-index: 10;
+        }
+
+        .voice-bubble-speaker {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
+            color: var(--accent-green);
+            animation: voice-shake 1.5s ease-in-out infinite;
+        }
+
+        @keyframes voice-shake {
+            0%, 100% { transform: rotate(0); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        .voice-bubble-text {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #ffffff;
+        }
+
+        .voice-bubble-lang {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-pink);
+            font-weight: 600;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            background-color: var(--color-canvas-soft);
+        }
+
+        .comparison-container {
+            display: flex;
+            gap: var(--space-3xl);
+            margin-top: var(--space-4xl);
+        }
+
+        .comp-card {
+            flex: 1;
+            background-color: var(--color-canvas);
+            border: 1px solid var(--color-hairline);
+            border-radius: var(--radius-md);
+            padding: var(--space-3xl);
+            position: relative;
+        }
+
+        .comp-card.pain {
+            border-top: 4px solid var(--accent-red);
+        }
+
+        .comp-card.relief {
+            border-top: 4px solid var(--accent-green);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .comp-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .comp-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .comp-card.pain .comp-icon {
+            background-color: var(--accent-red-soft);
+            color: var(--accent-red);
+        }
+
+        .comp-card.relief .comp-icon {
+            background-color: var(--accent-green-soft);
+            color: var(--accent-green);
+        }
+
+        .comp-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .comp-steps {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+        }
+
+        .comp-step {
+            display: flex;
+            gap: var(--space-md);
+            align-items: flex-start;
+        }
+
+        .step-num {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-mute);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid var(--color-hairline);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .comp-card.relief .step-num {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .step-info p {
+            font-size: 14px;
+            color: var(--color-body);
+        }
+
+        .step-info strong {
+            display: block;
+            font-size: 15px;
+            color: var(--color-ink);
+            margin-bottom: 2px;
+        }
+
+        /* How it works */
+        .how-works-grid {
+            margin-top: var(--space-4xl);
+        }
+
+        .step-card {
+            text-align: left;
+            position: relative;
+        }
+
+        .step-card-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--color-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: var(--space-xl);
+        }
+
+        .step-card h3 {
+            margin-bottom: var(--space-sm);
+        }
+
+        .step-card-visual {
+            margin-top: var(--space-xl);
+            height: 120px;
+            background-color: var(--color-canvas-soft);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-hairline);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Custom visuals for steps */
+        .step-qr-scan {
+            width: 60px;
+            height: 60px;
+            opacity: 0.8;
+        }
+
+        .step-notif-detect {
+            width: 80%;
+            padding: 8px;
+            background: white;
+            border-radius: 6px;
+            border: 1px dashed var(--accent-blue);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            font-size: 11px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step-voice-wave {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .wave-bar {
+            width: 3px;
+            height: 15px;
+            background-color: var(--accent-purple);
+            border-radius: var(--radius-full);
+            animation: wave-bounce 1s ease-in-out infinite alternate;
+        }
+
+        .wave-bar:nth-child(2) { height: 30px; background-color: var(--accent-blue); animation-delay: 0.15s; }
+        .wave-bar:nth-child(3) { height: 45px; background-color: var(--accent-green); animation-delay: 0.3s; }
+        .wave-bar:nth-child(4) { height: 25px; background-color: var(--accent-orange); animation-delay: 0.45s; }
+        .wave-bar:nth-child(5) { height: 12px; background-color: var(--accent-pink); animation-delay: 0.6s; }
+
+        @keyframes wave-bounce {
+            0% { transform: scaleY(0.4); }
+            100% { transform: scaleY(1.1); }
+        }
+
+        /* Live Payment Demo Section */
+        .demo-section {
+            background-color: var(--color-canvas);
+        }
+
+        .demo-container {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: var(--space-5xl);
+            align-items: center;
+        }
+
+        .demo-controls-card {
+            background-color: var(--color-canvas-soft);
+            border: 1px solid var(--color-hairline);
+            border-radius: var(--radius-md);
+            padding: var(--space-3xl);
+        }
+
+        .demo-headline-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: var(--accent-orange);
+            margin-bottom: var(--space-xs);
+        }
+
+        .control-group {
+            margin-bottom: var(--space-2xl);
+        }
+
+        .control-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-ink-strong);
+            margin-bottom: var(--space-sm);
+        }
+
+        .amount-selector {
+            display: flex;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+
+        .amount-btn {
+            background-color: var(--color-canvas);
+            border: 1px solid var(--color-hairline);
+            border-radius: var(--radius-sm);
+            padding: 8px 16px;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--color-ink);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            flex: 1;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .amount-btn.active, .amount-btn:hover {
+            border-color: var(--color-ink);
+            background-color: var(--color-primary);
+            color: var(--color-on-primary);
+        }
+
+        .lang-selector-dropdown {
+            width: 100%;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--color-hairline);
+            background-color: var(--color-canvas);
+            font-family: inherit;
+            font-size: 15px;
+            color: var(--color-ink);
+            outline: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .lang-selector-dropdown:focus {
+            border-color: var(--color-primary);
+        }
+
+        .simulate-btn {
+            width: 100%;
+            height: 52px;
+            background-color: var(--accent-green);
+            color: var(--color-primary);
+            border: 1px solid var(--accent-green);
+            border-radius: var(--radius-sm);
+            font-size: 16px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .simulate-btn:hover {
+            background-color: #00bf1d;
+            border-color: #00bf1d;
+            box-shadow: 0 8px 20px rgba(0, 215, 34, 0.2);
+        }
+
+        .demo-phone-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .demo-phone-frame {
+            width: 270px;
+            height: 540px;
+            background-color: #121212;
+            border: 12px solid #222222;
+            border-radius: 40px;
+            position: relative;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .demo-phone-notch {
+            width: 120px;
+            height: 20px;
+            background-color: #222222;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 30;
+        }
+
+        .demo-phone-screen {
+            flex: 1;
+            background: linear-gradient(135deg, #1c1c1e 0%, #0d0d0d 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: var(--space-lg);
+            position: relative;
+        }
+
+        .demo-phone-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 11px;
+            font-weight: 500;
+            margin-top: 8px;
+        }
+
+        .demo-phone-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: var(--space-3xl);
+            position: relative;
+        }
+
+        .demo-speaker-pulse {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a78bfa;
+            z-index: 10;
+        }
+
+        .speaker-ripple {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--accent-green);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .speaker-ripple.animate {
+            animation: speaker-ripple-pulse 1.2s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+        }
+
+        @keyframes speaker-ripple-pulse {
+            0% { transform: scale(1); opacity: 0; }
+            20% { opacity: 0.6; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+
+        /* Demo screen notification */
+        .demo-notification {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.98);
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(-80px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: absolute;
+            top: 20px;
+            left: 12px;
+            right: 12px;
+            width: calc(100% - 24px);
+            z-index: 20;
+        }
+
+        .demo-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Demo speak banner */
+        .demo-speak-banner {
+            width: 100%;
+            background-color: var(--color-primary);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: white;
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+            position: absolute;
+            bottom: 40px;
+            left: 12px;
+            right: 12px;
+            width: calc(100% - 24px);
+            z-index: 20;
+        }
+
+        .demo-speak-banner.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Key Benefits */
+        .benefits-section {
+            background-color: var(--color-canvas-soft);
+        }
+
+        .benefit-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-xl);
+        }
+
+        .benefit-icon.purple { background-color: var(--accent-purple-soft); color: var(--accent-purple); }
+        .benefit-icon.blue { background-color: var(--accent-blue-soft); color: var(--accent-blue); }
+        .benefit-icon.orange { background-color: var(--accent-orange-soft); color: var(--accent-orange); }
+        .benefit-icon.green { background-color: var(--accent-green-soft); color: var(--accent-green); }
+        .benefit-icon.pink { background-color: var(--accent-pink-soft); color: var(--accent-pink); }
+        .benefit-icon.yellow { background-color: rgba(255, 174, 19, 0.1); color: var(--accent-yellow); }
+
+        .benefit-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+        }
+
+        /* Language Section */
+        .lang-cards-grid {
+            margin-top: var(--space-4xl);
+        }
+
+        .lang-card {
+            cursor: pointer;
+            background-color: var(--color-canvas);
+            border: 1px solid var(--color-hairline);
+            border-radius: var(--radius-md);
+            padding: var(--space-xl);
+            text-align: center;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .lang-card:hover, .lang-card.active {
+            border-color: var(--color-primary);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.04);
+            transform: translateY(-2px);
+        }
+
+        .lang-card.active {
+            background-color: var(--color-canvas-soft);
+            border-width: 2px;
+            border-color: var(--color-primary);
+        }
+
+        .lang-name {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-purple);
+        }
+
+        .lang-translation {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--color-ink-strong);
+        }
+
+        .lang-card-play-icon {
+            margin-top: 4px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: var(--color-canvas-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-mute);
+            transition: var(--transition-smooth);
+        }
+
+        .lang-card:hover .lang-card-play-icon {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        /* Analytics Section */
+        .analytics-section {
+            background-color: var(--color-canvas);
+        }
+
+        .analytics-mockup-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Custom App UI Dashboard Mockup (CSS & SVG) */
+        .app-dashboard-mockup {
+            width: 100%;
+            max-width: 360px;
+            background-color: var(--color-canvas);
+            border: 1px solid var(--color-hairline);
+            border-radius: 16px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-header {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .app-logo {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .app-sync-status {
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--accent-green);
+            background-color: rgba(255,255,255,0.08);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .app-sync-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .app-body {
+            padding: 16px;
+            background-color: var(--color-canvas-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .app-collection-card {
+            background-color: var(--color-canvas);
+            border: 1px solid var(--color-hairline);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .app-card-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--color-mute);
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+
+        .app-collection-amount {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-ink-strong);
+            line-height: 1.1;
+        }
+
+        .app-collection-sub {
+            font-size: 11px;
+            color: var(--accent-green);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .app-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .app-stat-box {
+            background-color: var(--color-canvas);
+            border: 1px solid var(--color-hairline);
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .app-stat-val {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--color-ink);
+        }
+
+        .app-stat-lbl {
+            font-size: 10px;
+            color: var(--color-mute);
+        }
+
+        /* SVG Line Graph in App Dashboard */
+        .app-graph-card {
+            background-color: var(--color-canvas);
+            border: 1px solid var(--color-hairline);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .app-graph-container {
+            width: 100%;
+            height: 100px;
+            margin-top: 10px;
+        }
+
+        /* Recent ledger in dashboard */
+        .app-ledger-card {
+            background-color: var(--color-canvas);
+            border: 1px solid var(--color-hairline);
+            border-radius: 8px;
+            padding: 16px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .app-ledger-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--color-canvas-soft);
+        }
+
+        .app-ledger-item:last-child {
+            border-bottom: none;
+        }
+
+        .ledger-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ledger-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-ink-strong);
+        }
+
+        .ledger-time {
+            font-size: 10px;
+            color: var(--color-mute);
+        }
+
+        .ledger-amount-pill {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: var(--radius-xs);
+        }
+
+        .ledger-amount-pill.received { background-color: var(--accent-green-soft); color: #047857; }
+        .ledger-amount-pill.sent { background-color: #f3f4f6; color: var(--color-body); }
+        .ledger-amount-pill.refund { background-color: var(--accent-blue-soft); color: var(--accent-blue-deep); }
+        .ledger-amount-pill.failed { background-color: var(--accent-red-soft); color: var(--accent-red); }
+
+        /* Payment Types Section */
+        .payment-types-section {
+            background-color: var(--color-canvas-soft);
+        }
+
+        .payment-types-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-xl);
+            margin-top: var(--space-3xl);
+        }
+
+        .pay-type-card {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-lg) var(--space-xl);
+            background-color: var(--color-canvas);
+            border: 1px solid var(--color-hairline);
+            border-radius: var(--radius-md);
+            transition: var(--transition-smooth);
+        }
+
+        .pay-type-card:hover {
+            border-color: var(--color-primary);
+        }
+
+        .pay-type-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .pay-type-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--color-ink);
+        }
+
+        .pay-type-status {
+            font-size: 12px;
+            color: var(--color-mute);
+            margin-left: auto;
+            font-weight: 500;
+        }
+
+        .pay-type-description {
+            grid-column: span 3;
+            text-align: center;
+            margin-top: var(--space-lg);
+            font-size: 14px;
+            color: var(--color-body-mid);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Security Section */
+        .security-cards-grid {
+            margin-top: var(--space-3xl);
+        }
+
+        .sec-card {
+            display: flex;
+            gap: var(--space-lg);
+            align-items: flex-start;
+        }
+
+        .sec-icon-wrap {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--accent-green-soft);
+            color: var(--accent-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .sec-info h3 {
+            font-size: 18px;
+            margin-bottom: var(--space-xs);
+        }
+
+        .sec-info p {
+            font-size: 14.5px;
+            color: var(--color-body);
+        }
+
+
+
+        /* Testimonials Section */
+        .testimonials-grid {
+            margin-top: var(--space-4xl);
+        }
+
+        .test-card {
+            background-color: var(--color-canvas);
+        }
+
+        .test-quote {
+            font-size: 16px;
+            font-style: italic;
+            color: var(--color-ink-strong);
+            margin-bottom: var(--space-xl);
+            line-height: 1.6;
+        }
+
+        .test-merchant-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .test-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: var(--color-canvas-soft);
+            border: 1px solid var(--color-hairline);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .test-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--color-ink);
+        }
+
+        .test-tag {
+            font-size: 13px;
+            color: var(--color-body-mid);
+        }
+
+        /* FAQ Section */
+        .faq-grid {
+            max-width: 800px;
+            margin: var(--space-4xl) auto 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .faq-item {
+            border: 1px solid var(--color-hairline);
+            border-radius: var(--radius-md);
+            background-color: var(--color-canvas);
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .faq-question-btn {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: var(--space-xl) var(--space-2xl);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: left;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .faq-question-btn:hover {
+            background-color: var(--color-canvas-soft);
+        }
+
+        .faq-question-btn h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-ink);
+            margin: 0;
+            padding-right: var(--space-md);
+        }
+
+        .faq-icon-arrow {
+            color: var(--color-mute);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            flex-shrink: 0;
+        }
+
+        .faq-answer-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            background-color: var(--color-canvas);
+        }
+
+        .faq-answer-content {
+            padding: 0 var(--space-2xl) var(--space-xl) var(--space-2xl);
+            font-size: 14.5px;
+            color: var(--color-body);
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-icon-arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-item.active .faq-answer-panel {
+            max-height: 200px; /* arbitrary height to slide down */
+        }
+
+        /* Final CTA Section */
+        .final-cta-section {
+            background-color: var(--color-primary);
+            color: white;
+            text-align: center;
+            padding: var(--space-6xl) 0;
+            border-bottom: none;
+        }
+
+        .final-cta-section h2 {
+            color: white;
+            margin-bottom: var(--space-sm);
+        }
+
+        .final-cta-section p {
+            color: var(--color-mute-soft);
+            max-width: 600px;
+            margin: 0 auto var(--space-3xl) auto;
+        }
+
+        .app-store-badges {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+            margin-top: var(--space-2xl);
+        }
+
+        .play-store-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background-color: #1a1a1a;
+            color: white;
+            padding: 10px 24px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255,255,255,0.15);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .play-store-btn:hover {
+            background-color: #262626;
+            border-color: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .play-store-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .badge-text-top {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-mute);
+            display: block;
+        }
+
+        .badge-text-main {
+            font-size: 15px;
+            font-weight: 600;
+            display: block;
+        }
+
+        .final-cta-subtext {
+            margin-top: var(--space-xl);
+            font-size: 13.5px;
+            color: var(--color-mute);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-canvas);
+            padding: var(--space-5xl) 0 var(--space-3xl) 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(3, 1fr);
+            gap: var(--space-4xl);
+            margin-bottom: var(--space-4xl);
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .footer-tagline {
+            font-size: 14px;
+            color: var(--color-body-mid);
+            max-width: 220px;
+        }
+
+        .footer-col h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-mute);
+            margin-bottom: var(--space-xl);
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .footer-col ul a {
+            text-decoration: none;
+            color: var(--color-body-mid);
+            font-size: 14.5px;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-col ul a:hover {
+            color: var(--color-ink);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--color-hairline);
+            padding-top: var(--space-3xl);
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            color: var(--color-mute);
+        }
+
+        .footer-legal-links {
+            display: flex;
+            gap: var(--space-lg);
+        }
+
+        .footer-legal-links a {
+            font-size: 13px;
+            color: var(--color-mute);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-legal-links a:hover {
+            color: var(--color-ink);
+        }
+
+        /* Utility classes */
+        .text-green { color: var(--accent-green); }
+        .text-red { color: var(--accent-red); }
+        .bg-canvas-soft { background-color: var(--color-canvas-soft); }
+
+        /* Media Queries (Mobile First / Collapsing Strategy) */
+        @media (max-width: 991px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: var(--space-4xl);
+            }
+            .grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero-visual-area {
+                margin-top: var(--space-3xl);
+            }
+            .comparison-container {
+                flex-direction: column;
+                gap: var(--space-xl);
+            }
+            .demo-container {
+                grid-template-columns: 1fr;
+                gap: var(--space-4xl);
+            }
+            .demo-phone-visual {
+                order: -1; /* Show phone on top in mobile */
+            }
+            .payment-types-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .pay-type-description {
+                grid-column: span 2;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: var(--space-3xl);
+            }
+        }
+
+        @media (max-width: 767px) {
+            section {
+                padding: var(--space-4xl) 0;
+            }
+            .grid-3, .grid-4, .payment-types-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+            }
+            .pay-type-description {
+                grid-column: span 1;
+            }
+
+            nav {
+                display: none; /* Hide standard nav desktop */
+            }
+            .hamburger {
+                display: block; /* Show hamburger button */
+            }
+            .nav-cta-desktop {
+                display: none;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-2xl);
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: var(--space-md);
+                text-align: center;
+            }
+            .hero-ctas {
+                flex-direction: column;
+                gap: var(--space-sm);
+            }
+            .hero-ctas button, .hero-ctas a {
+                width: 100%;
+            }
+            .hero-merchant-card {
+                width: 100%;
+            }
+            .notification-popup {
+                left: 10px;
+                top: 15px;
+                width: calc(100% - 20px);
+                padding: 10px;
+            }
+            .voice-bubble {
+                right: 10px;
+                bottom: 15px;
+                width: calc(100% - 20px);
+                padding: 10px;
+            }
+            .voice-bubble-text {
+                font-size: 13px;
+            }
+            .notification-popup {
+                padding: 8px;
+                top: 20px;
+            }
+            .notif-text {
+                font-size: 11px;
+            }
+            .notif-title {
+                font-size: 10px;
+            }
+        }
+
+        /* Slide-in Mobile Drawer Navigation */
+        .mobile-nav-drawer {
+            position: fixed;
+            inset: 0;
+            background-color: var(--color-canvas);
+            z-index: 200;
+            padding: var(--space-3xl);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3xl);
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .mobile-nav-drawer.open {
+            transform: translateX(0);
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xl);
+        }
+
+        .mobile-nav-links a {
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-ink-strong);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-text">UPIAwaaz</span>
+            </a>
+            
+            <nav id="nav-menu">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#demo" class="nav-link">Live Demo</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+                <a href="#download" class="button-secondary nav-cta nav-cta-desktop" style="height:40px; padding:8px 16px; font-size:14px;">Start Now</a>
+            </nav>
+
+            <button class="hamburger" id="hamburger-toggle" aria-label="Toggle Navigation Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer Overlay -->
+    <div class="mobile-nav-drawer" id="mobile-drawer">
+        <div class="mobile-nav-header">
+            <a href="#" class="logo">
+                <span class="logo-text">UPIAwaaz</span>
+            </a>
+            <button id="drawer-close" style="background:none; border:none; cursor:pointer; padding:8px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="#features" class="drawer-link">Features</a>
+            <a href="#how-it-works" class="drawer-link">How It Works</a>
+            <a href="#demo" class="drawer-link">Live Demo</a>
+            <a href="#faq" class="drawer-link">FAQ</a>
+        </div>
+        <a href="#download" class="button-primary drawer-link" style="margin-top:auto; height: 50px;">Start Now</a>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container grid-2">
+                <div class="hero-text-area">
+                    <div>
+                        <span class="badge-info-soft">Made for Indian Merchants</span>
+                    </div>
+                    <div class="hero-headline-wrapper">
+                        <h1 class="display-xxl">Ab aapka Phone Banega Pocket SoundBox</h1>
+                    </div>
+                    <p class="body-lg">
+                        UPIAwaaz har successful UPI payment par aapke phone se voice alert deta hai — bina alag SoundBox kharide.
+                    </p>
+                    <div class="hero-ctas">
+                        <a href="#download" class="button-primary" id="hero-primary-cta">Start Now</a>
+                        <a href="#demo" class="button-secondary">See How It Works</a>
+                    </div>
+                    
+                    <div class="hero-trust-bullets">
+                        <div class="trust-bullet">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            No extra SoundBox rent
+                        </div>
+                        <div class="trust-bullet">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Works with existing UPI QRs
+                        </div>
+                        <div class="trust-bullet">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Setup in 1 minute
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual-area">
+                    <!-- Soundwave ripples behind the mockup -->
+                    <div class="sound-wave-container">
+                        <div class="sound-ring"></div>
+                        <div class="sound-ring"></div>
+                        <div class="sound-ring"></div>
+                    </div>
+
+                    <!-- Merchant Collage Background Card -->
+                    <div class="hero-merchant-card">
+                        <img src="hero_merchant.png" alt="Indian Kirana Store Owner checking payment notification on his smartphone" onerror="this.src='https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&q=80&w=800'">
+                        <div class="hero-merchant-overlay"></div>
+                    </div>
+
+                    <!-- Floating Notification Overlay direct on Visual Area -->
+                    <div class="notification-popup">
+                        <div class="notif-icon">₹</div>
+                        <div class="notif-content">
+                            <div class="notif-title">PhonePe Notification</div>
+                            <div class="notif-text">₹250 received from Customer</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Voice Alert Bubble direct on Visual Area -->
+                    <div class="voice-bubble">
+                        <div class="voice-bubble-speaker">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            </svg>
+                        </div>
+                        <div class="voice-bubble-text">"₹250 प्राप्त हुए।"</div>
+                        <div class="voice-bubble-lang">Hindi Audio Alert</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Section -->
+        <section class="problem-section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="eyebrow" style="color: var(--accent-red);">The Challenge</span>
+                    <h2 class="display-lg">Har Payment Check Karna Zaroori Nahi.</h2>
+                    <p class="body-lg">
+                        Customer payment karta hai aur shopkeeper ko baar-baar busy shop mein phone check karna padta hai. Isse customers ka wait time badhta hai aur transactions miss hone ka darr rehta hai.
+                    </p>
+                </div>
+
+                <div class="comparison-container">
+                    <div class="comp-card pain">
+                        <div class="comp-header">
+                            <div class="comp-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="15" y1="9" x2="9" y2="15"></line>
+                                    <line x1="9" y1="9" x2="15" y2="15"></line>
+                                </svg>
+                            </div>
+                            <h3 class="comp-title">Bina UPIAwaaz (Old Way)</h3>
+                        </div>
+                        <div class="comp-steps">
+                            <div class="comp-step">
+                                <span class="step-num">1</span>
+                                <div class="step-info">
+                                    <strong>Customer scans QR</strong>
+                                    <p>Customer self-scans QR codes and enters transaction amount.</p>
+                                </div>
+                            </div>
+                            <div class="comp-step">
+                                <span class="step-num">2</span>
+                                <div class="step-info">
+                                    <strong>Customer claims payment done</strong>
+                                    <p>Merchant has to leave customer attention, clean hands or stop work.</p>
+                                </div>
+                            </div>
+                            <div class="comp-step">
+                                <span class="step-num">3</span>
+                                <div class="step-info">
+                                    <strong>Unlock & search SMS</strong>
+                                    <p>You search for your phone, unlock it, pull down notifications or wait for SMS to confirm.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="comp-card relief">
+                        <div class="comp-header">
+                            <div class="comp-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <h3 class="comp-title">UPIAwaaz Ke Saath (Modern Way)</h3>
+                        </div>
+                        <div class="comp-steps">
+                            <div class="comp-step">
+                                <span class="step-num">1</span>
+                                <div class="step-info">
+                                    <strong>Customer scans QR</strong>
+                                    <p>Customer scans your existing QR (no new box, no new setup required).</p>
+                                </div>
+                            </div>
+                            <div class="comp-step">
+                                <span class="step-num">2</span>
+                                <div class="step-info">
+                                    <strong>Phone speaks instantly</strong>
+                                    <p>UPIAwaaz reads the payment notification and announces the amount immediately.</p>
+                                </div>
+                            </div>
+                            <div class="comp-step">
+                                <span class="step-num">3</span>
+                                <div class="step-info">
+                                    <strong>Keep selling without stopping</strong>
+                                    <p>You hear the payment confirmation out loud: 🔊 <em>"₹250 प्राप्त हुए"</em>. Keep serving next customer.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="how-works-section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="eyebrow" style="color: var(--accent-purple);">Simple Setup</span>
+                    <h2 class="display-lg">Kaise Kaam Karta Hai?</h2>
+                    <p class="body-lg">
+                        Customer Pays. Phone Speaks. You Keep Selling. In teen easy steps mein process samajhiye.
+                    </p>
+                </div>
+
+                <div class="grid-3 how-works-grid">
+                    <div class="card step-card">
+                        <div class="step-card-badge">1</div>
+                        <h3>Customer Pays</h3>
+                        <p class="body-sm">Customer scans your existing GPay, PhonePe, Paytm, or BharatPe QR code and completes payment.</p>
+                        <div class="step-card-visual">
+                            <!-- SVG QR scanner graphic -->
+                            <svg class="step-qr-scan" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.5">
+                                <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                                <rect x="7" y="7" width="3" height="3"></rect>
+                                <rect x="14" y="7" width="3" height="3"></rect>
+                                <rect x="7" y="14" width="3" height="3"></rect>
+                                <line x1="7" y1="12" x2="17" y2="12" stroke-dasharray="2"></line>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="card step-card">
+                        <div class="step-card-badge">2</div>
+                        <h3>UPIAwaaz Detects</h3>
+                        <p class="body-sm">The app securely and instantly reads the payment notification from your active UPI payment merchant apps.</p>
+                        <div class="step-card-visual">
+                            <div class="step-notif-detect">
+                                <span style="background-color: var(--accent-blue-soft); padding: 4px; border-radius: 4px; color: var(--accent-blue);">🔔</span>
+                                <div>
+                                    <div style="font-weight: 700;">UPIAwaaz Agent</div>
+                                    <div style="color:var(--color-body-mid); font-size: 9px;">Notification successfully captured</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card step-card">
+                        <div class="step-card-badge">3</div>
+                        <h3>Phone Speaks</h3>
+                        <p class="body-sm">Your smartphone's speaker announces the payment details loudly in your local language.</p>
+                        <div class="step-card-visual">
+                            <div class="step-voice-wave">
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Payment Demo Section -->
+        <section id="demo" class="demo-section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="eyebrow" style="color: var(--accent-green);">Interactive Sandbox</span>
+                    <h2 class="display-lg">Live Payment Demo Dekhein</h2>
+                    <p class="body-lg">
+                        UPIAwaaz alert ki speed aur voice clarity khud test kijiye. Amount choose karein aur "Simulate Alert" click karein.
+                    </p>
+                </div>
+
+                <div class="demo-container">
+                    <div class="demo-controls-card">
+                        <div class="demo-headline-label">Payment Simulator</div>
+                        <h3 style="font-size: 24px; margin-bottom: var(--space-xl);">Try It Out</h3>
+                        
+                        <!-- Amount selector -->
+                        <div class="control-group">
+                            <label class="control-label" id="amount-label-id">1. Choose Demo Amount</label>
+                            <div class="amount-selector" role="radiogroup" aria-labelledby="amount-label-id">
+                                <button type="button" class="amount-btn" data-amt="50" role="radio" aria-checked="false">₹50</button>
+                                <button type="button" class="amount-btn" data-amt="100" role="radio" aria-checked="false">₹100</button>
+                                <button type="button" class="amount-btn active" data-amt="250" role="radio" aria-checked="true">₹250</button>
+                                <button type="button" class="amount-btn" data-amt="500" role="radio" aria-checked="false">₹500</button>
+                                <button type="button" class="amount-btn" data-amt="1000" role="radio" aria-checked="false">₹1000</button>
+                            </div>
+                        </div>
+
+                        <!-- Language selector -->
+                        <div class="control-group">
+                            <label class="control-label" for="lang-selector-dropdown-id">2. Select Voice Language</label>
+                            <select id="lang-selector-dropdown-id" class="lang-selector-dropdown">
+                                <option value="hi" selected>Hindi (हिंदी)</option>
+                                <option value="en">English</option>
+                                <option value="ta">Tamil (தமிழ்)</option>
+                                <option value="te">Telugu (తెలుగు)</option>
+                                <option value="mr">Marathi (मराठी)</option>
+                                <option value="gu">Gujarati (ગુજરાતી)</option>
+                                <option value="bn">Bengali (বাংলা)</option>
+                                <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                                <option value="ml">Malayalam (മലയാളം)</option>
+                                <option value="or">Odia (ଓଡ଼ିଆ)</option>
+                                <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+                                <option value="as">Assamese (অসমীয়া)</option>
+                            </select>
+                        </div>
+
+                        <button type="button" class="simulate-btn" id="simulate-alert-trigger">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            </svg>
+                            Simulate Payment Alert
+                        </button>
+                    </div>
+
+                    <div class="demo-phone-visual">
+                        <div class="demo-phone-frame">
+                            <div class="demo-phone-notch"></div>
+                            <div class="demo-phone-screen">
+                                <div class="demo-phone-header">
+                                    <span>UPIAwaaz Mobile SIM</span>
+                                    <span>100% Secure</span>
+                                </div>
+                                
+                                <div class="demo-phone-body">
+                                    <!-- Sound ripples -->
+                                    <div class="demo-speaker-pulse" id="demo-speaker">
+                                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                        </svg>
+                                        <div class="speaker-ripple" id="ripple-1"></div>
+                                        <div class="speaker-ripple" id="ripple-2"></div>
+                                    </div>
+                                    
+                                    <div style="text-align: center; color: rgba(255,255,255,0.4); font-size:12px;">
+                                        Click left button to test audio announcement.
+                                    </div>
+                                </div>
+
+                                <!-- Payment Notification pop up -->
+                                <div class="demo-notification" id="demo-notif">
+                                    <div class="notif-icon">₹</div>
+                                    <div class="notif-content">
+                                        <div class="notif-title" id="demo-notif-app">GPay Notification</div>
+                                        <div class="notif-text" id="demo-notif-text">₹250 received successfully.</div>
+                                    </div>
+                                </div>
+
+                                <!-- Voice Alert Text Banner -->
+                                <div class="demo-speak-banner" id="demo-speak">
+                                    <div style="font-size:10px; color: var(--accent-green); text-transform: uppercase; font-weight:600; letter-spacing:0.05em;">Voice Announcement</div>
+                                    <div class="voice-bubble-text" id="demo-speak-text">"₹250 प्राप्त हुए।"</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Benefits Section -->
+        <section id="features" class="benefits-section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="eyebrow" style="color: var(--accent-blue);">Benefits</span>
+                    <h2 class="display-lg">Why Merchants Choose UPIAwaaz</h2>
+                    <p class="body-lg">
+                        Bina extra hardware, bina kisi rent, aapka phone hi ban jayega aawaz dene wala payment companion.
+                    </p>
+                </div>
+
+                <div class="grid-3">
+                    <!-- Cards with Webflow Accent Fills style -->
+                    <div class="card">
+                        <div class="benefit-icon purple">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            </svg>
+                        </div>
+                        <h3 class="benefit-title">Instant Voice Alerts</h3>
+                        <p class="body-sm">Har successful payment ki confirmation loud voice alert ke saath suniye. Ek second ka bhi delay nahi.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="benefit-icon blue">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h3 class="benefit-title">No Extra Hardware</h3>
+                        <p class="body-sm">Market me milne wale costly physical soundboxes ke rent aur installation jhanjhat se mukti paiye.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="benefit-icon orange">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="benefit-title">Know Your Payments</h3>
+                        <p class="body-sm">Payment receive hote hi amount confirm kijiye. Customer ko bar-bar screen dikhane ki demand nahi.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="benefit-icon green">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                        </div>
+                        <h3 class="benefit-title">Transaction Analytics</h3>
+                        <p class="body-sm">Apne daily collection trends, total transactions, aur business growth ko chart ke roop mein monitor karein.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="benefit-icon pink">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="benefit-title">Payment History</h3>
+                        <p class="body-sm">Receive kiye gaye aur outgoing transactions ka pura record ek simple offline ledgers me maintain karein.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="benefit-icon yellow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="benefit-title">Multiple Languages</h3>
+                        <p class="body-sm">Hindi, English ke sath-sath 10+ regional Indian languages me payment reports sunne ki azaadi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Languages Section -->
+        <section class="languages-section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="eyebrow" style="color: var(--accent-purple);">Regional Support</span>
+                    <h2 class="display-lg">Apni Bhasha Mein Payment Alert Suniye</h2>
+                    <p class="body-lg">
+                        UPIAwaaz desh ki sabhi pramukh bhashaon ko support karta hai. Kisi bhi language card par click karke immediate audio confirm kijiye.
+                    </p>
+                </div>
+
+                <div class="grid-4 lang-cards-grid">
+                    <div class="lang-card" data-lang="hi" role="button" tabindex="0" aria-label="Listen Hindi alert">
+                        <span class="lang-name">Hindi</span>
+                        <span class="lang-translation">₹250 प्राप्त हुए।</span>
+                        <div class="lang-card-play-icon">🔊</div>
+                    </div>
+                    <div class="lang-card" data-lang="en" role="button" tabindex="0" aria-label="Listen English alert">
+                        <span class="lang-name">English</span>
+                        <span class="lang-translation">₹250 received.</span>
+                        <div class="lang-card-play-icon">🔊</div>
+                    </div>
+                    <div class="lang-card" data-lang="ta" role="button" tabindex="0" aria-label="Listen Tamil alert">
+                        <span class="lang-name">Tamil</span>
+                        <span class="lang-translation">₹250 பெறப்பட்டது</span>
+                        <div class="lang-card-play-icon">🔊</div>
+                    </div>
+                    <div class="lang-card" data-lang="te" role="button" tabindex="0" aria-label="Listen Telugu alert">
+                        <span class="lang-name">Telugu</span>
+                        <span class="lang-translation">₹250 లభించాయి</span>
+                        <div class="lang-card-play-icon">🔊</div>
+                    </div>
+                    <div class="lang-card" data-lang="mr" role="button" tabindex="0" aria-label="Listen Marathi alert">
+                        <span class="lang-name">Marathi</span>
+                        <span class="lang-translation">₹250 रुपये मिळाले</span>
+                        <div class="lang-card-play-icon">🔊</div>
+                    </div>
+                    <div class="lang-card" data-lang="gu" role="button" tabindex="0" aria-label="Listen Gujarati alert">
+                        <span class="lang-name">Gujarati</span>
+                        <span class="lang-translation">₹250 રૂપિયા મળ્યા</span>
+                        <div class="lang-card-play-icon">🔊</div>
+                    </div>
+                    <div class="lang-card" data-lang="bn" role="button" tabindex="0" aria-label="Listen Bengali alert">
+                        <span class="lang-name">Bengali</span>
+                        <span class="lang-translation">₹250 টাকা পাওয়া গেছে</span>
+                        <div class="lang-card-play-icon">🔊</div>
+                    </div>
+                    <div class="lang-card" data-lang="as" role="button" tabindex="0" aria-label="Listen Assamese alert">
+                        <span class="lang-name">Assamese</span>
+                        <span class="lang-translation">₹২৫০ টকা লাভ হৈছে</span>
+                        <div class="lang-card-play-icon">🔊</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section class="analytics-section">
+            <div class="container grid-2">
+                <div class="analytics-text-area">
+                    <span class="eyebrow" style="color: var(--accent-blue);">Smarter Business</span>
+                    <h2 class="display-lg">Sirf Alert Nahi. Business Insights Bhi.</h2>
+                    <p class="body-lg" style="margin-bottom: var(--space-xl);">
+                        UPIAwaaz aapke payment notifications ko automatically analytics me connect karta hai. Daily collection, total checkouts, aur payment ledger sab ek click me local storage par generate hote hain.
+                    </p>
+                    
+                    <div style="display: flex; flex-direction:column; gap: var(--space-md);">
+                        <div style="display:flex; gap:12px;">
+                            <span style="color: var(--accent-green); font-weight:bold;">✓</span>
+                            <div>
+                                <strong style="color: var(--color-ink-strong); display:block; font-size:15px;">Smart Charts</strong>
+                                <span style="font-size:14px;">Business trends aur peak payment timings ko graphical metrics me analysis karein.</span>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:12px;">
+                            <span style="color: var(--accent-green); font-weight:bold;">✓</span>
+                            <div>
+                                <strong style="color: var(--color-ink-strong); display:block; font-size:15px;">Offline Security</strong>
+                                <span style="font-size:14px;">Aapka saara transaction record phone par offline rehta hai, no cloud database leak.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-mockup-wrapper">
+                    <!-- Pure CSS Mobile App Dashboard Mockup -->
+                    <div class="app-dashboard-mockup">
+                        <div class="app-header">
+                            <span class="app-logo">UPIAwaaz Console</span>
+                            <span class="app-sync-status"><span class="app-sync-dot"></span>Active Agent</span>
+                        </div>
+                        
+                        <div class="app-body">
+                            <!-- Collection Summary Card -->
+                            <div class="app-collection-card">
+                                <span class="app-card-title">Today's Collections</span>
+                                <div class="app-collection-amount">₹12,500</div>
+                                <div class="app-collection-sub">48 Payments Successful</div>
+                            </div>
+                            
+                            <!-- Stats grid -->
+                            <div class="app-stats-grid">
+                                <div class="app-stat-box">
+                                    <div class="app-stat-val">48</div>
+                                    <div class="app-stat-lbl">Count</div>
+                                </div>
+                                <div class="app-stat-box">
+                                    <div class="app-stat-val">₹4,800</div>
+                                    <div class="app-stat-lbl">Outgoing</div>
+                                </div>
+                                <div class="app-stat-box" style="border-color: var(--accent-green);">
+                                    <div class="app-stat-val" style="color: var(--accent-green);">₹7,700</div>
+                                    <div class="app-stat-lbl">Net Earn</div>
+                                </div>
+                            </div>
+
+                            <!-- Trend SVG Chart -->
+                            <div class="app-graph-card">
+                                <span class="app-card-title">Hourly Payments Trend</span>
+                                <div class="app-graph-container">
+                                    <!-- Simple and beautiful responsive SVG chart -->
+                                    <svg viewBox="0 0 300 100" width="100%" height="100%">
+                                        <defs>
+                                            <linearGradient id="chart-grad" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#3b89ff" stop-opacity="0.3"/>
+                                                <stop offset="100%" stop-color="#3b89ff" stop-opacity="0.0"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <!-- Grid lines -->
+                                        <line x1="0" y1="90" x2="300" y2="90" stroke="#f3f4f6" stroke-width="1"/>
+                                        <line x1="0" y1="50" x2="300" y2="50" stroke="#f3f4f6" stroke-width="1"/>
+                                        <line x1="0" y1="10" x2="300" y2="10" stroke="#f3f4f6" stroke-width="1"/>
+                                        <!-- Trend Path -->
+                                        <path d="M 0 85 Q 50 20 100 65 T 200 15 T 300 30" fill="none" stroke="var(--accent-blue)" stroke-width="2.5" stroke-linecap="round"/>
+                                        <path d="M 0 85 Q 50 20 100 65 T 200 15 T 300 30 L 300 90 L 0 90 Z" fill="url(#chart-grad)"/>
+                                        <!-- Chart points -->
+                                        <circle cx="50" cy="30" r="3.5" fill="var(--accent-blue)"/>
+                                        <circle cx="200" cy="15" r="3.5" fill="var(--accent-blue)"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payment Types Section -->
+        <section class="payment-types-section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="eyebrow" style="color: var(--accent-orange);">Intelligent Notification Parsing</span>
+                    <h2 class="display-lg">Correct Alert Detection. No Mistakes.</h2>
+                    <p class="body-lg">
+                        UPIAwaaz notification read karte waqt transaction type ko verify karta hai. Yeh duplicate text ya other messaging ko galat announce nahi karta.
+                    </p>
+                </div>
+
+                <div class="payment-types-grid">
+                    <div class="pay-type-card">
+                        <span class="pay-type-dot" style="background-color: var(--accent-green);"></span>
+                        <span class="pay-type-name">Money Received</span>
+                        <span class="pay-type-status text-green">🔊 Alerts Active</span>
+                    </div>
+                    <div class="pay-type-card">
+                        <span class="pay-type-dot" style="background-color: var(--color-mute);"></span>
+                        <span class="pay-type-name">Money Sent</span>
+                        <span class="pay-type-status">✓ Logged (No Voice)</span>
+                    </div>
+                    <div class="pay-type-card">
+                        <span class="pay-type-dot" style="background-color: var(--accent-blue);"></span>
+                        <span class="pay-type-name">Refunds</span>
+                        <span class="pay-type-status">✓ Logged (No Voice)</span>
+                    </div>
+                    <div class="pay-type-card">
+                        <span class="pay-type-dot" style="background-color: var(--accent-purple);"></span>
+                        <span class="pay-type-name">Cashback</span>
+                        <span class="pay-type-status">✓ Logged (No Voice)</span>
+                    </div>
+                    <div class="pay-type-card">
+                        <span class="pay-type-dot" style="background-color: var(--accent-orange);"></span>
+                        <span class="pay-type-name">Payment Requests</span>
+                        <span class="pay-type-status">✕ Ignored</span>
+                    </div>
+                    <div class="pay-type-card">
+                        <span class="pay-type-dot" style="background-color: var(--accent-red);"></span>
+                        <span class="pay-type-name">Failed Payments</span>
+                        <span class="pay-type-status text-red">✕ Ignored</span>
+                    </div>
+
+                    <p class="pay-type-description">
+                        <strong>Important Note:</strong> UPIAwaaz processes notification texts locally to detect amount and status information. It works with supported UPI/payment apps. Performance or device support may vary based on OS vendor custom configurations.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security & Privacy Section -->
+        <section class="security-section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="eyebrow" style="color: var(--accent-green);">100% Trust</span>
+                    <h2 class="display-lg">Your Payments. Your Privacy.</h2>
+                    <p class="body-lg">
+                        UPIAwaaz is designed from the ground up for bank-grade privacy. Application run hone ke liye kisi sensitive credit ya password permissions ki demand nahi karta.
+                    </p>
+                </div>
+
+                <div class="grid-3 security-cards-grid">
+                    <div class="sec-card">
+                        <div class="sec-icon-wrap">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                        </div>
+                        <div class="sec-info">
+                            <h3>No UPI PIN Required</h3>
+                            <p>App kabhi bhi aapse banking transaction PIN nahi maangta. Security se koi samjhauta nahi.</p>
+                        </div>
+                    </div>
+
+                    <div class="sec-card">
+                        <div class="sec-icon-wrap">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                        </div>
+                        <div class="sec-info">
+                            <h3>No Password Required</h3>
+                            <p>UPIAwaaz setup karne ke liye bank accounts, passwords ya personal authorization details ki aavashyakta nahi.</p>
+                        </div>
+                    </div>
+
+                    <div class="sec-card">
+                        <div class="sec-icon-wrap">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                        </div>
+                        <div class="sec-info">
+                            <h3>No UPI Access</h3>
+                            <p>We do not access, view or connect with your bank logs or active cash balances. Offline alert systems locally run.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Testimonial Section -->
+        <section class="testimonials-section bg-canvas-soft">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="eyebrow" style="color: var(--accent-blue);">Success Stories</span>
+                    <h2 class="display-lg">Merchants Love UPIAwaaz</h2>
+                    <p class="body-lg">
+                        Bharat ke local shopkeepers UPIAwaaz se transaction tracking secure bana rahe hain.
+                    </p>
+                </div>
+
+                <div class="grid-2 testimonials-grid">
+                    <div class="card test-card">
+                        <p class="test-quote">
+                            "Pehle busy hours me customers bolte the ki payment ho gaya, aur mujhe counter chhod kar phone me check karna padta tha. Ab phone loud bol deta hai, mera bahut time aur customer trust bachta hai."
+                        </p>
+                        <div class="test-merchant-info">
+                            <div class="test-avatar">RK</div>
+                            <div>
+                                <div class="test-name">Ramesh Kumar</div>
+                                <div class="test-tag">Kirana Store Owner, Delhi</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card test-card">
+                        <p class="test-quote">
+                            "Mera ek chhota restaurant hai. Soundbox ke heavy rents dena affordable nahi tha. UPIAwaaz mere Android phone par hi soundbox setup kar deta hai. Very simple, cost effective aur reliable product."
+                        </p>
+                        <div class="test-merchant-info">
+                            <div class="test-avatar">PS</div>
+                            <div>
+                                <div class="test-name">Pooja Sharma</div>
+                                <div class="test-tag">Restaurant Owner, Pune</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: var(--space-xl); font-size:13px; color: var(--color-mute);">
+                    *Sample customer reviews based on app beta program merchants.
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="eyebrow" style="color: var(--accent-purple);">FAQs</span>
+                    <h2 class="display-lg">Aapke Sawaal. Hamaare Jawaab.</h2>
+                    <p class="body-lg">
+                        UPIAwaaz application ke bare me basic queries ke simple answers yahan padhein.
+                    </p>
+                </div>
+
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <button class="faq-question-btn" type="button" aria-expanded="false">
+                            <h3>UPIAwaaz kya hai?</h3>
+                            <span class="faq-icon-arrow">▼</span>
+                        </button>
+                        <div class="faq-answer-panel">
+                            <div class="faq-answer-content">
+                                UPIAwaaz ek smart utility mobile application hai jo aapke standard Android phone ko ek voice payment notification system (SoundBox) me convert karta hai. Yeh dynamic incoming notifications ko detect karke bol kar alert deta hai.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question-btn" type="button" aria-expanded="false">
+                            <h3>UPIAwaaz kaise kaam karta hai?</h3>
+                            <span class="faq-icon-arrow">▼</span>
+                        </button>
+                        <div class="faq-answer-panel">
+                            <div class="faq-answer-content">
+                                Jab bhi customer scan karke payment karta hai, aapke phone par notification standard payment provider (PhonePe, GPay, Paytm) ke through generate hota hai. UPIAwaaz is incoming notification banner ko reads karke, use speech database engine through sound me announce karta hai.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question-btn" type="button" aria-expanded="false">
+                            <h3>Kya mujhe alag SoundBox kharidna padega?</h3>
+                            <span class="faq-icon-arrow">▼</span>
+                        </button>
+                        <div class="faq-answer-panel">
+                            <div class="faq-answer-content">
+                                Nahi! Aapko koi physical SoundBox hardware rental par lene ya kharidne ki zaroorat nahi hai. UPIAwaaz aapke android phone ke built-in speaker ka use karta hai.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question-btn" type="button" aria-expanded="false">
+                            <h3>Kya UPIAwaaz sabhi UPI apps ke saath kaam karta hai?</h3>
+                            <span class="faq-icon-arrow">▼</span>
+                        </button>
+                        <div class="faq-answer-panel">
+                            <div class="faq-answer-content">
+                                UPIAwaaz sabhi premium merchant application notification protocols (PhonePe Merchant, Paytm Business, Google Pay for Business, BHIM, BharatPe) ko recognize karta hai. Supported devices aur apps details verification specifications system vendor updates par vary ho sakti hain.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question-btn" type="button" aria-expanded="false">
+                            <h3>Kya internet connection zaroori hai?</h3>
+                            <span class="faq-icon-arrow">▼</span>
+                        </button>
+                        <div class="faq-answer-panel">
+                            <div class="faq-answer-content">
+                                Han, notification detect karne aur payment app ke backend sync ke liye internet connection (4G/5G/Wi-Fi) zaroori hai. Audio generation locally process hone ke karan slow internet me bhi fast announcement support karti hai.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question-btn" type="button" aria-expanded="false">
+                            <h3>Kya UPI PIN dena padega?</h3>
+                            <span class="faq-icon-arrow">▼</span>
+                        </button>
+                        <div class="faq-answer-panel">
+                            <div class="faq-answer-content">
+                                Bilkul nahi! UPIAwaaz security guidelines ko respect karta hai. App setup ke liye aapse banking registration logs, password credential ya transactional UPI PIN kabhi nahi maanga jata.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question-btn" type="button" aria-expanded="false">
+                            <h3>Kaunse Android phones supported hain?</h3>
+                            <span class="faq-icon-arrow">▼</span>
+                        </button>
+                        <div class="faq-answer-panel">
+                            <div class="faq-answer-content">
+                                Android OS Version 8.0 (Oreo) aur usse upgraded version chalane wale sabhi standard smartphone brands (Samsung, Xiaomi, Realme, Vivo, Oppo, OnePlus) supported hain.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question-btn" type="button" aria-expanded="false">
+                            <h3>Payment notification detect na ho to kya hoga?</h3>
+                            <span class="faq-icon-arrow">▼</span>
+                        </button>
+                        <div class="faq-answer-panel">
+                            <div class="faq-answer-content">
+                                Agar background restrictions ki wajah se alert capture na ho sake, to aap phone settings me "Autostart" aur "Battery Optimization: Unrestricted" enable karein. App ke andar simple troubleshoot system setup manual di gayi hai.
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA Section -->
+        <section id="download" class="final-cta-section">
+            <div class="container">
+                <span class="eyebrow" style="color: var(--accent-pink);">Instant Activation</span>
+                <h2 class="display-lg">Ab Phone Sirf Phone Nahi.</h2>
+                <p class="body-lg">
+                    Use banaiye apna Pocket SoundBox aur business ko modern banaiye. Start your trial today.
+                </p>
+                
+                <a href="https://play.google.com/store" class="button-primary" style="background-color: var(--accent-green); color: var(--color-primary); border-color: var(--accent-green); font-size:18px; font-weight:600; height: 54px; padding: 14px 36px;" id="final-primary-cta">
+                    Start UPIAwaaz Now
+                </a>
+                
+                <div class="app-store-badges">
+                    <a href="https://play.google.com/store" class="play-store-btn" id="play-store-download-button">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 5.277c0-.2.05-.35.15-.45L12.33 14 3.15 23.18c-.1-.1-.15-.25-.15-.45V5.277zM20.2 11.23l-3.35-1.92-3.13 3.13 3.13 3.13 3.35-1.92c.63-.36.95-.87.95-1.42 0-.55-.32-1.06-.95-1.42zm-7.23 1.34l-2.07-2.07L3.65 3.25c.34-.14.77-.14 1.25.13l11.4 6.51 3.53 2.02c.07.04.14.07.21.11L12.97 12.57zM3.65 24.75l7.25-7.25 2.07-2.07 7.18 7.18c-.07.04-.14.07-.21.11l-14.93-8.53c-.48.27-.91.27-1.25.13l.01-.13z"/>
+                        </svg>
+                        <div>
+                            <span class="badge-text-top">Get it on</span>
+                            <span class="badge-text-main">Google Play</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="final-cta-subtext">
+                    Start your pocket trial for just ₹2 • Supported devices and apps may vary.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-text">UPIAwaaz</span>
+                    </a>
+                    <p class="footer-tagline">"Aapka Pocket SoundBox" — Voice payment notification alerts for smart Indian merchants.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#demo">Live Demo</a></li>
+                        <li><a href="#download">Download</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#">Supported Apps</a></li>
+                        <li><a href="#">Security Sheet</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="mailto:himanta820@gmail.com">Contact Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 UPIAwaaz. All rights reserved.</p>
+                <div class="footer-legal-links">
+                    <a href="privacy.html">Privacy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JS Functionalities -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Mobile Menu Toggle ---
+            const hamburger = document.getElementById('hamburger-toggle');
+            const drawer = document.getElementById('mobile-drawer');
+            const closeBtn = document.getElementById('drawer-close');
+            const drawerLinks = document.querySelectorAll('.drawer-link');
+
+            hamburger.addEventListener('click', () => {
+                drawer.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            });
+
+            const closeDrawer = () => {
+                drawer.classList.remove('open');
+                document.body.style.overflow = '';
+            };
+
+            closeBtn.addEventListener('click', closeDrawer);
+            drawerLinks.forEach(link => link.addEventListener('click', closeDrawer));
+
+
+            // --- Live Payment Simulator Logic ---
+            let selectedAmount = '250';
+            const amountButtons = document.querySelectorAll('.amount-btn');
+            const langDropdown = document.getElementById('lang-selector-dropdown-id');
+            const simulateBtn = document.getElementById('simulate-alert-trigger');
+            
+            // Demo screen references
+            const demoNotif = document.getElementById('demo-notif');
+            const demoNotifText = document.getElementById('demo-notif-text');
+            const demoNotifApp = document.getElementById('demo-notif-app');
+            const demoSpeak = document.getElementById('demo-speak');
+            const demoSpeakText = document.getElementById('demo-speak-text');
+            const demoSpeaker = document.getElementById('demo-speaker');
+            const ripple1 = document.getElementById('ripple-1');
+            const ripple2 = document.getElementById('ripple-2');
+
+            // Sound Wave API synthesiser
+            function playPaymentChime() {
+                try {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContext) return;
+                    const ctx = new AudioContext();
+                    const now = ctx.currentTime;
+                    
+                    const osc1 = ctx.createOscillator();
+                    const osc2 = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    
+                    osc1.type = 'sine';
+                    osc2.type = 'sine';
+                    
+                    // dual chime (chime1: 880Hz, chime2: 1046Hz after 100ms)
+                    osc1.frequency.setValueAtTime(659.25, now); // E5
+                    osc1.frequency.setValueAtTime(880, now + 0.1);  // A5
+                    
+                    osc2.frequency.setValueAtTime(329.63, now); // E4
+                    osc2.frequency.setValueAtTime(440, now + 0.1);  // A4
+                    
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+                    
+                    osc1.connect(gain);
+                    osc2.connect(gain);
+                    gain.connect(ctx.destination);
+                    
+                    osc1.start(now);
+                    osc2.start(now);
+                    osc1.stop(now + 0.5);
+                    osc2.stop(now + 0.5);
+                } catch(e) {
+                    console.log('Web Audio context not allowed or supported', e);
+                }
+            }
+
+            // Language translation configurations
+            const translations = {
+                hi: {
+                    announce: (amt) => `${amt} रुपये प्राप्त हुए`,
+                    display: `₹{amt} प्राप्त हुए।`
+                },
+                en: {
+                    announce: (amt) => `Received ${amt} rupees`,
+                    display: `₹{amt} received.`
+                },
+                ta: {
+                    announce: (amt) => `${amt} rupai perappattathu`,
+                    display: `₹{amt} ரூபாய் பெறப்பட்டது`
+                },
+                te: {
+                    announce: (amt) => `${amt} roopayalu labhinchaayi`,
+                    display: `₹{amt} రూపాయలు లభించాయి`
+                },
+                mr: {
+                    announce: (amt) => `${amt} rupaye milaale`,
+                    display: `₹{amt} रुपये मिळाले`
+                },
+                gu: {
+                    announce: (amt) => `${amt} rupiya malya`,
+                    display: `₹{amt} રૂપિયા મળ્યા`
+                },
+                bn: {
+                    announce: (amt) => `${amt} taka paowa geche`,
+                    display: `₹{amt} টাকা পাওয়া গেছে`
+                },
+                kn: {
+                    announce: (amt) => `${amt} roopayi sweekarislagide`,
+                    display: `₹{amt} ರೂಪಾಯಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ`
+                },
+                ml: {
+                    announce: (amt) => `${amt} roopa labhichu`,
+                    display: `₹{amt} രൂപ ലഭിച്ചു`
+                },
+                or: {
+                    announce: (amt) => `${amt} tanka milila`,
+                    display: `₹{amt} ଟଙ୍କା ମିଳିଲା`
+                },
+                pa: {
+                    announce: (amt) => `${amt} rupaye praapt hoye`,
+                    display: `₹{amt} ਰੁਪਏ ਪ੍ਰਾਪਤ ਹੋਏ`
+                },
+                as: {
+                    announce: (amt) => `${amt} toka labh hoise`,
+                    display: `₹{amt} টকা লাভ হৈছে`
+                }
+            };
+
+            // Convert raw amounts to words for cleaner Hindi Speech
+            function getNumberSpeechText(amt, lang) {
+                if (lang === 'hi') {
+                    const speechMap = {
+                        50: "पचास",
+                        100: "एक सौ",
+                        250: "दो सौ पचास",
+                        500: "पांच सौ",
+                        1000: "एक हजार"
+                    };
+                    return speechMap[amt] || amt;
+                }
+                return amt;
+            }
+
+            // Audio player via SpeechSynthesis
+            function speakAlertText(textToSpeak, langCode) {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel(); // Stop any currently playing speech
+                    const utterance = new SpeechSynthesisUtterance(textToSpeak);
+                    
+                    // Match suitable voices
+                    const voices = window.speechSynthesis.getVoices();
+                    let targetVoice = null;
+
+                    if (langCode === 'hi') {
+                        utterance.lang = 'hi-IN';
+                        targetVoice = voices.find(v => v.lang === 'hi-IN');
+                    } else if (langCode === 'en') {
+                        utterance.lang = 'en-IN';
+                        targetVoice = voices.find(v => v.lang === 'en-IN' || v.lang === 'en-US');
+                    } else {
+                        // For regional Indian languages, try to find a native locale matching the prefix
+                        targetVoice = voices.find(v => v.lang.startsWith(langCode));
+                        if (targetVoice) {
+                            utterance.lang = targetVoice.lang;
+                        } else {
+                            // Fallback to Hindi voice but play phonetic roman words
+                            utterance.lang = 'hi-IN';
+                            targetVoice = voices.find(v => v.lang === 'hi-IN');
+                        }
+                    }
+
+                    if (targetVoice) {
+                        utterance.voice = targetVoice;
+                    }
+                    
+                    utterance.rate = 0.9; // speak slightly slower for elder merchants
+                    window.speechSynthesis.speak(utterance);
+                }
+            }
+
+            // Handle Amount Selection clicks
+            amountButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    amountButtons.forEach(b => {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-checked', 'false');
+                    });
+                    btn.classList.add('active');
+                    btn.setAttribute('aria-checked', 'true');
+                    selectedAmount = btn.getAttribute('data-amt');
+                });
+            });
+
+            // Simulator action trigger
+            simulateBtn.addEventListener('click', () => {
+                triggerSimulation(selectedAmount, langDropdown.value);
+            });
+
+            function triggerSimulation(amount, lang) {
+                // Clear previous animation states
+                demoNotif.classList.remove('show');
+                demoSpeak.classList.remove('show');
+                ripple1.classList.remove('animate');
+                ripple2.classList.remove('animate');
+                
+                // Randomize payment apps for simulation realism
+                const apps = ['PhonePe Merchant', 'Google Pay Business', 'Paytm Business', 'BharatPe Merchant'];
+                const randomApp = apps[Math.floor(Math.random() * apps.length)];
+                
+                // Setup notification texts
+                demoNotifApp.innerText = randomApp;
+                demoNotifText.innerText = `₹${amount} payment received.`;
+                
+                // Setup voice announcement texts
+                const activeTrans = translations[lang] || translations['hi'];
+                const formattedDisplay = activeTrans.display.replace('{amt}', amount);
+                demoSpeakText.innerText = formattedDisplay;
+
+                // Step 1: Slide down notification banner
+                setTimeout(() => {
+                    demoNotif.classList.add('show');
+                }, 100);
+
+                // Step 2: Play dual chime sound & start sound waves animation
+                setTimeout(() => {
+                    playPaymentChime();
+                    ripple1.classList.add('animate');
+                    ripple2.classList.add('animate');
+                }, 700);
+
+                // Step 3: Speak voice announcement aloud & show banner
+                setTimeout(() => {
+                    demoSpeak.classList.add('show');
+                    
+                    const numText = getNumberSpeechText(amount, lang);
+                    const announceText = activeTrans.announce(numText);
+                    speakAlertText(announceText, lang);
+                }, 1200);
+
+                // Step 4: Gracefully remove animation ripples after a duration
+                setTimeout(() => {
+                    ripple1.classList.remove('animate');
+                    ripple2.classList.remove('animate');
+                }, 4000);
+            }
+
+            // Bind speech synthesis voice list loading
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+            }
+
+
+            // --- Language Section Click Binding ---
+            const regionalCards = document.querySelectorAll('.lang-card');
+            regionalCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    // Update selectors active highlight
+                    regionalCards.forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+
+                    // Extract language choice
+                    const lang = card.getAttribute('data-lang');
+                    
+                    // Match in simulator dropdown
+                    langDropdown.value = lang;
+                    
+                    // Run the simulator with ₹250
+                    triggerSimulation('250', lang);
+                });
+            });
+
+
+            // --- FAQ Accordion Toggles ---
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const btn = item.querySelector('.faq-question-btn');
+                btn.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    
+                    // Close other FAQs
+                    faqItems.forEach(i => {
+                        i.classList.remove('active');
+                        i.querySelector('.faq-question-btn').setAttribute('aria-expanded', 'false');
+                    });
+
+                    // Toggle current click
+                    if (!isActive) {
+                        item.classList.add('active');
+                        btn.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

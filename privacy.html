@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - UPIAwaaz</title>
+    <meta name="description" content="Official Privacy Policy for UPIAwaaz. Read about how we process payment notifications locally on your device to serve as your pocket UPI SoundBox.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Design System Tokens */
+        :root {
+            --color-primary: #080808;
+            --color-on-primary: #ffffff;
+            --color-ink: #080808;
+            --color-ink-strong: #222222;
+            --color-body: #363636;
+            --color-body-mid: #5a5a5a;
+            --color-mute: #898989;
+            --color-hairline: #d8d8d8;
+            --color-canvas: #ffffff;
+            --color-canvas-soft: #fafafa;
+            
+            --accent-purple: #7a3dff;
+            --accent-blue: #3b89ff;
+            --accent-blue-deep: #006acc;
+            --accent-green: #00d722;
+            --accent-green-soft: #e5fbe7;
+            
+            --radius-xs: 2px;
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 12px;
+            --space-lg: 16px;
+            --space-xl: 20px;
+            --space-2xl: 24px;
+            --space-3xl: 32px;
+            --space-4xl: 48px;
+            --space-5xl: 64px;
+
+            --container-width: 1200px;
+            --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--color-canvas);
+            color: var(--color-body);
+            line-height: 1.6;
+            letter-spacing: -0.01em;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--color-ink);
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        code {
+            background-color: var(--color-canvas-soft);
+            border: 1px solid var(--color-hairline);
+            padding: 2px 6px;
+            border-radius: var(--radius-xs);
+            font-family: monospace;
+            font-size: 13px;
+            color: var(--color-ink-strong);
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 var(--space-2xl);
+            width: 100%;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--color-hairline);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            text-decoration: none;
+            color: var(--color-ink);
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .logo-tag {
+            font-size: 11px;
+            background-color: var(--color-primary);
+            color: var(--color-on-primary);
+            padding: 2px 6px;
+            border-radius: var(--radius-xs);
+            font-weight: 500;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2xl);
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--color-body-mid);
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover {
+            color: var(--color-ink);
+        }
+
+        .button-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--color-canvas);
+            color: var(--color-ink);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border: 1px solid var(--color-hairline);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            height: 40px;
+        }
+
+        .button-secondary:hover {
+            border-color: var(--color-primary);
+            background-color: var(--color-canvas-soft);
+        }
+
+        /* Privacy Layout */
+        .page-header {
+            background-color: var(--color-canvas-soft);
+            padding: var(--space-4xl) 0;
+            border-bottom: 1px solid var(--color-hairline);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            margin-bottom: var(--space-sm);
+        }
+
+        .meta-info {
+            font-size: 14px;
+            color: var(--color-mute);
+            font-weight: 500;
+        }
+
+        .privacy-content {
+            padding: var(--space-5xl) 0;
+        }
+
+        .legal-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: var(--space-4xl);
+        }
+
+        /* Sidebar Nav */
+        .legal-sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+            padding-right: var(--space-md);
+        }
+
+        /* Customize scrollbar for sidebar */
+        .legal-sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .legal-sidebar::-webkit-scrollbar-thumb {
+            background: var(--color-hairline);
+            border-radius: var(--radius-xs);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        .sidebar-link {
+            text-decoration: none;
+            color: var(--color-body-mid);
+            font-size: 13px;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            display: block;
+            padding: 4px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sidebar-link:hover, .sidebar-link.active {
+            color: var(--color-ink);
+        }
+
+        .sidebar-link.active {
+            border-left: 2px solid var(--color-primary);
+            padding-left: var(--space-sm);
+            font-weight: 600;
+        }
+
+        /* Legal Body text styling */
+        .legal-body {
+            max-width: 800px;
+        }
+
+        .legal-section {
+            margin-bottom: var(--space-4xl);
+        }
+
+        .legal-section h2 {
+            font-size: 20px;
+            margin-bottom: var(--space-md);
+            border-bottom: 1px solid var(--color-hairline);
+            padding-bottom: var(--space-sm);
+            color: var(--color-ink-strong);
+        }
+
+        .legal-section h3 {
+            font-size: 16px;
+            margin-top: var(--space-xl);
+            margin-bottom: var(--space-sm);
+            color: var(--color-ink);
+        }
+
+        .legal-section p {
+            font-size: 15px;
+            color: var(--color-body);
+            margin-bottom: var(--space-md);
+            line-height: 1.7;
+        }
+
+        .legal-section ul {
+            margin-left: var(--space-2xl);
+            margin-bottom: var(--space-md);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        .legal-section li {
+            font-size: 15px;
+            color: var(--color-body);
+        }
+
+        .legal-section strong {
+            color: var(--color-ink-strong);
+        }
+
+        /* Pipeline Visualizer */
+        .pipeline-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            margin: var(--space-xl) 0;
+            padding: var(--space-xl);
+            background-color: var(--color-canvas-soft);
+            border: 1px solid var(--color-hairline);
+            border-radius: var(--radius-md);
+            max-width: 540px;
+        }
+
+        .pipeline-step {
+            background-color: var(--color-canvas);
+            border: 1px solid var(--color-hairline);
+            border-radius: var(--radius-sm);
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-ink);
+            text-align: center;
+            width: 100%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+
+        .pipeline-step.active {
+            background-color: var(--color-primary);
+            color: var(--color-on-primary);
+            border-color: var(--color-primary);
+        }
+
+        .pipeline-arrow {
+            color: var(--accent-blue-deep);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-canvas);
+            border-top: 1px solid var(--color-hairline);
+            padding: var(--space-4xl) 0 var(--space-3xl) 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(2, 1fr);
+            gap: var(--space-4xl);
+            margin-bottom: var(--space-3xl);
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .footer-tagline {
+            font-size: 14px;
+            color: var(--color-body-mid);
+            max-width: 250px;
+        }
+
+        .footer-col h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-mute);
+            margin-bottom: var(--space-lg);
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .footer-col ul a {
+            text-decoration: none;
+            color: var(--color-body-mid);
+            font-size: 14px;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-col ul a:hover {
+            color: var(--color-ink);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--color-hairline);
+            padding-top: var(--space-2xl);
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            color: var(--color-mute);
+        }
+
+        /* Responsive */
+        @media (max-width: 767px) {
+            .legal-layout {
+                grid-template-columns: 1fr;
+            }
+            .legal-sidebar {
+                display: none;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-2xl);
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: var(--space-md);
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">UPIAwaaz</span>
+            </a>
+            
+            <nav>
+                <a href="index.html#features" class="nav-link">Features</a>
+                <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+                <a href="index.html#demo" class="nav-link">Live Demo</a>
+                <a href="index.html#download" class="nav-link">Download</a>
+                <a href="index.html" class="button-secondary">Back to Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>Privacy Policy</h1>
+            <div class="meta-info">Last Updated: August 11, 2026</div>
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="privacy-content">
+        <div class="container legal-layout">
+            
+            <!-- Sidebar Navigation -->
+            <aside class="legal-sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="#intro" class="sidebar-link active">Introduction</a></li>
+                    <li><a href="#sec-1" class="sidebar-link">1. Info UPIAwaaz Accesses</a></li>
+                    <li><a href="#sec-2" class="sidebar-link">2. Processing Pipeline</a></li>
+                    <li><a href="#sec-3" class="sidebar-link">3. Local Processing</a></li>
+                    <li><a href="#sec-4" class="sidebar-link">4. Info We Do Not Request</a></li>
+                    <li><a href="#sec-5" class="sidebar-link">5. SMS Access</a></li>
+                    <li><a href="#sec-6" class="sidebar-link">6. Notification Access</a></li>
+                    <li><a href="#sec-7" class="sidebar-link">7. Local Storage</a></li>
+                    <li><a href="#sec-8" class="sidebar-link">8. Retention & Deletion</a></li>
+                    <li><a href="#sec-9" class="sidebar-link">9. Data Sharing</a></li>
+                    <li><a href="#sec-10" class="sidebar-link">10. Third-Party Apps</a></li>
+                    <li><a href="#sec-11" class="sidebar-link">11. Text-to-Speech & Audio</a></li>
+                    <li><a href="#sec-12" class="sidebar-link">12. Device Permissions</a></li>
+                    <li><a href="#sec-13" class="sidebar-link">13. Security</a></li>
+                    <li><a href="#sec-14" class="sidebar-link">14. Children's Privacy</a></li>
+                    <li><a href="#sec-15" class="sidebar-link">15. Your Controls</a></li>
+                    <li><a href="#sec-16" class="sidebar-link">16. Policy Changes</a></li>
+                    <li><a href="#sec-17" class="sidebar-link">17. Contact Us</a></li>
+                </ul>
+            </aside>
+
+            <!-- Legal text -->
+            <main class="legal-body">
+                
+                <div class="legal-section" id="intro">
+                    <p>
+                        <strong>UPIAwaaz</strong> ("UPIAwaaz", "we", "our", or "us") respects your privacy and is committed to protecting the information processed through the UPIAwaaz Android application.
+                    </p>
+                    <p>
+                        UPIAwaaz is a mobile application designed to help merchants use their Android phone as a <strong>pocket UPI SoundBox</strong>. The application detects supported payment notifications, processes relevant payment information on the device, stores transaction information locally, and announces eligible payment notifications using text-to-speech.
+                    </p>
+                    <p>
+                        This Privacy Policy explains what information UPIAwaaz accesses, how it is processed, where it is stored, and how you can control the application's access.
+                    </p>
+                </div>
+
+                <div class="legal-section" id="sec-1">
+                    <h2>1. INFORMATION UPIAwaaz ACCESSES</h2>
+                    
+                    <h3>1.1 Notification Information</h3>
+                    <p>
+                        UPIAwaaz requires Android <strong>Notification Access</strong> to perform its core payment-alert functionality.
+                    </p>
+                    <p>
+                        When Notification Access is enabled, UPIAwaaz can receive notification events generated by applications on your Android device.
+                    </p>
+                    <p>
+                        UPIAwaaz uses a package whitelist and payment-processing rules to identify notifications from supported payment and banking applications.
+                    </p>
+                    <p>Depending on the notification generated by the supported application, information processed by UPIAwaaz may include:</p>
+                    <ul>
+                        <li>Notification title</li>
+                        <li>Notification text</li>
+                        <li>Notification body or expanded notification text</li>
+                        <li>Application/package name</li>
+                        <li>Notification time</li>
+                        <li>Payment amount</li>
+                        <li>Payment status</li>
+                        <li>Sender or payer name, when provided</li>
+                        <li>Transaction/reference information, when provided</li>
+                        <li>Payment provider or bank name, when available</li>
+                    </ul>
+                    <p>
+                        UPIAwaaz uses this information to determine whether a notification represents a genuine incoming payment and, where appropriate, announce the payment through the phone's speaker.
+                    </p>
+
+                    <h3>1.2 Transaction Information</h3>
+                    <p>When a supported payment notification is identified as a transaction, UPIAwaaz may store information such as:</p>
+                    <ul>
+                        <li>Transaction amount</li>
+                        <li>Sender name, when available</li>
+                        <li>Payment source/provider</li>
+                        <li>Transaction timestamp</li>
+                        <li>Transaction/reference information, where available</li>
+                        <li>Relevant notification text used by the application for transaction processing</li>
+                    </ul>
+                    <p>This information is used for:</p>
+                    <ul>
+                        <li>Voice payment announcements</li>
+                        <li>Transaction history</li>
+                        <li>Duplicate transaction detection</li>
+                        <li>Transaction summaries</li>
+                        <li>Local analytics</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section" id="sec-2">
+                    <h2>2. HOW NOTIFICATION DATA IS PROCESSED</h2>
+                    <p>
+                        UPIAwaaz processes supported payment notifications through an on-device processing pipeline.
+                    </p>
+                    <p>The general process is:</p>
+
+                    <div class="pipeline-flow">
+                        <div class="pipeline-step">Android Notification</div>
+                        <div class="pipeline-arrow">↓</div>
+                        <div class="pipeline-step">Supported Application Verification</div>
+                        <div class="pipeline-arrow">↓</div>
+                        <div class="pipeline-step">Payment Classification</div>
+                        <div class="pipeline-arrow">↓</div>
+                        <div class="pipeline-step">Payment Information Parsing</div>
+                        <div class="pipeline-arrow">↓</div>
+                        <div class="pipeline-step">Validation and Duplicate Detection</div>
+                        <div class="pipeline-arrow">↓</div>
+                        <div class="pipeline-step">Confidence/Safety Check</div>
+                        <div class="pipeline-arrow">↓</div>
+                        <div class="pipeline-step active">Local Transaction Storage and/or Voice Announcement</div>
+                    </div>
+
+                    <p>
+                        The application uses validation and confidence checks to reduce the risk of incorrectly announcing non-payment notifications, such as balance information, account summaries, scheduled credits, or other banking messages.
+                    </p>
+                    <p>
+                        UPIAwaaz is designed to prefer not announcing an uncertain notification rather than incorrectly announcing it as a received payment.
+                    </p>
+                </div>
+
+                <div class="legal-section" id="sec-3">
+                    <h2>3. LOCAL PROCESSING</h2>
+                    <p>
+                        UPIAwaaz is designed as a local/on-device application.
+                    </p>
+                    <p>Based on the current application architecture:</p>
+                    <ul>
+                        <li>Payment notification information is processed on the Android device.</li>
+                        <li>Transaction information is stored in the application's private local database.</li>
+                        <li>Analytics are calculated locally.</li>
+                        <li>Text-to-speech announcements are generated locally through the device's available TTS functionality.</li>
+                        <li>UPIAwaaz does not currently operate a cloud database for transaction information.</li>
+                        <li>UPIAwaaz does not currently transmit notification or transaction information to a UPIAwaaz server.</li>
+                    </ul>
+                    <p>
+                        The current release architecture does not include an Internet-based transaction-processing backend.
+                    </p>
+                </div>
+
+                <div class="legal-section" id="sec-4">
+                    <h2>4. INFORMATION WE DO NOT REQUEST</h2>
+                    <p>UPIAwaaz does not require access to:</p>
+                    <ul>
+                        <li>UPI PIN</li>
+                        <li>ATM PIN</li>
+                        <li>Debit or credit card PIN</li>
+                        <li>Bank password</li>
+                        <li>UPI password</li>
+                        <li>Banking login credentials</li>
+                        <li>OTP for making payments</li>
+                        <li>Your bank account login</li>
+                    </ul>
+                    <p>
+                        UPIAwaaz does not initiate or authorize UPI payments.
+                    </p>
+                    <p>
+                        The application is intended to detect relevant payment notifications generated by supported applications on your device.
+                    </p>
+                </div>
+
+                <div class="legal-section" id="sec-5">
+                    <h2>5. SMS ACCESS</h2>
+                    <p>
+                        UPIAwaaz <strong>does not request or use SMS permissions</strong>.
+                    </p>
+                    <p>The application does not require:</p>
+                    <ul>
+                        <li><code>READ_SMS</code></li>
+                        <li><code>RECEIVE_SMS</code></li>
+                    </ul>
+                    <p>
+                        SMS messages are not used as a payment-detection source by the current version of UPIAwaaz.
+                    </p>
+                </div>
+
+                <div class="legal-section" id="sec-6">
+                    <h2>6. NOTIFICATION ACCESS PERMISSION</h2>
+                    <p>
+                        Notification Access is a special Android permission and is required for UPIAwaaz's core functionality.
+                    </p>
+                    <p>
+                        Before enabling Notification Access, UPIAwaaz explains why the permission is needed.
+                    </p>
+                    <p>
+                        You can enable or disable Notification Access through Android's system settings.
+                    </p>
+                    <p>
+                        If Notification Access is disabled, UPIAwaaz will not be able to detect supported payment notifications and therefore cannot provide automatic payment voice announcements.
+                    </p>
+                    <p>
+                        UPIAwaaz does not use Notification Access to make payments or control your banking applications.
+                    </p>
+                </div>
+
+                <div class="legal-section" id="sec-7">
+                    <h2>7. LOCAL STORAGE</h2>
+                    <p>
+                        UPIAwaaz stores application and transaction information locally on your Android device.
+                    </p>
+                    <p>
+                        The application uses local storage mechanisms, including a private SQLite database, for transaction history and application functionality.
+                    </p>
+                    <p>Transaction records may include information such as:</p>
+                    <ul>
+                        <li>Amount</li>
+                        <li>Sender</li>
+                        <li>Payment source</li>
+                        <li>Timestamp</li>
+                        <li>Relevant notification text</li>
+                    </ul>
+                    <p>The application also stores certain local settings, such as:</p>
+                    <ul>
+                        <li>Shop name</li>
+                        <li>Voice preferences</li>
+                        <li>Language preference</li>
+                        <li>Announcement preferences</li>
+                        <li>Sound preferences</li>
+                    </ul>
+                    <p>
+                        The application does not currently synchronize this information with a cloud account.
+                    </p>
+                </div>
+
+                <div class="legal-section" id="sec-8">
+                    <h2>8. DATA RETENTION AND DELETION</h2>
+                    <p>
+                        Transaction information is retained locally until it is deleted by the user through available application functionality or the application and its private storage are removed from the device.
+                    </p>
+                    <p>
+                        UPIAwaaz does not currently maintain a cloud copy of your local transaction history.
+                    </p>
+                    <p>
+                        Because transaction information is stored locally, uninstalling the application generally removes the application's private local data according to Android's application storage behavior.
+                    </p>
+                    <p>
+                        Users should review their device's Android backup and restore settings separately. UPIAwaaz's current application configuration disables application cloud backup through:
+                    </p>
+                    <p style="padding-left: var(--space-lg);">
+                        <code>android:allowBackup="false"</code>
+                    </p>
+                </div>
+
+                <div class="legal-section" id="sec-9">
+                    <h2>9. DATA SHARING</h2>
+                    <p>
+                        UPIAwaaz does not sell, rent, or otherwise commercially share your notification or transaction information.
+                    </p>
+                    <p>
+                        The current application architecture does not transmit payment notification information or transaction history to external servers.
+                    </p>
+                    <p>
+                        UPIAwaaz does not currently integrate advertising networks, third-party analytics platforms, or cloud transaction databases into the application.
+                    </p>
+                    <p>
+                        If this architecture changes in the future, this Privacy Policy will be updated where required.
+                    </p>
+                </div>
+
+                <div class="legal-section" id="sec-10">
+                    <h2>10. THIRD-PARTY APPLICATIONS</h2>
+                    <p>
+                        UPIAwaaz may process notifications generated by supported third-party UPI, payment, wallet, and banking applications when you have enabled Notification Access.
+                    </p>
+                    <p>
+                        Those applications are independent services and have their own privacy policies and terms.
+                    </p>
+                    <p>
+                        UPIAwaaz does not control how those applications generate, display, or otherwise process their notifications.
+                    </p>
+                    <p>
+                        UPIAwaaz only processes information made available through Android's notification system for the purposes described in this Privacy Policy.
+                    </p>
+                </div>
+
+                <div class="legal-section" id="sec-11">
+                    <h2>11. TEXT-TO-SPEECH AND AUDIO</h2>
+                    <p>
+                        UPIAwaaz uses the Android device's text-to-speech functionality to announce eligible payment notifications.
+                    </p>
+                    <p>
+                        For example, when a genuine supported payment notification is identified, the application may announce an amount such as:
+                    </p>
+                    <p style="padding-left: var(--space-xl); font-weight: 700; color: var(--color-ink-strong); font-size: 17px; margin: var(--space-md) 0;">
+                        "₹500 received."
+                    </p>
+                    <p>
+                        The purpose of the audio announcement is to allow merchants to hear payment notifications without continuously checking their phone screen.
+                    </p>
+                </div>
+
+                <div class="legal-section" id="sec-12">
+                    <h2>12. DEVICE PERMISSIONS</h2>
+                    <p>
+                        The current release architecture uses Android system functionality required for its operation.
+                    </p>
+                    <p>The primary special access required is:</p>
+                    
+                    <h3>Notification Access</h3>
+                    <p>Used to receive relevant notification events from supported applications and detect payment notifications.</p>
+
+                    <p>The current release manifest also contains the normal Android:</p>
+                    
+                    <h3>WAKE_LOCK</h3>
+                    <p>This is used to help the device CPU remain active when required for processing and completing payment voice announcements.</p>
+
+                    <p>
+                        UPIAwaaz does not request SMS permissions, battery-optimization exemption permissions, or foreground-service permissions in the current release architecture.
+                    </p>
+                </div>
+
+                <div class="legal-section" id="sec-13">
+                    <h2>13. SECURITY</h2>
+                    <p>
+                        UPIAwaaz is designed to minimize unnecessary transmission of sensitive transaction information.
+                    </p>
+                    <p>The current architecture:</p>
+                    <ul>
+                        <li>Processes payment notification information locally.</li>
+                        <li>Stores transaction information in the application's private local storage.</li>
+                        <li>Does not transmit transaction information to a UPIAwaaz server.</li>
+                        <li>Does not require banking credentials.</li>
+                        <li>Disables application cloud backup through the application's backup configuration.</li>
+                    </ul>
+                    <p>
+                        However, no software or electronic storage system can be guaranteed to be completely secure. Users should also protect their Android device using appropriate device security measures such as a screen lock and current operating-system security updates.
+                    </p>
+                </div>
+
+                <div class="legal-section" id="sec-14">
+                    <h2>14. CHILDREN'S PRIVACY</h2>
+                    <p>
+                        UPIAwaaz is intended primarily for merchants and business users.
+                    </p>
+                    <p>
+                        The application is not directed toward children.
+                    </p>
+                    <p>
+                        We do not knowingly collect personal information from children through the UPIAwaaz service where such collection is prohibited by applicable law.
+                    </p>
+                </div>
+
+                <div class="legal-section" id="sec-15">
+                    <h2>15. YOUR CONTROLS</h2>
+                    <p>
+                        You can control UPIAwaaz's access through your Android device settings.
+                    </p>
+                    <p>You may:</p>
+                    <ul>
+                        <li>Disable Notification Access.</li>
+                        <li>Stop using the application.</li>
+                        <li>Delete transaction records using available application controls.</li>
+                        <li>Uninstall UPIAwaaz.</li>
+                    </ul>
+                    <p>
+                        Disabling Notification Access will prevent the application from detecting supported payment notifications.
+                    </p>
+                </div>
+
+                <div class="legal-section" id="sec-16">
+                    <h2>16. CHANGES TO THIS PRIVACY POLICY</h2>
+                    <p>
+                        We may update this Privacy Policy when the application's functionality, data practices, legal requirements, or services change.
+                    </p>
+                    <p>
+                        When we update this Privacy Policy, we will revise the <strong>Last Updated</strong> date at the top of this page.
+                    </p>
+                    <p>
+                        We encourage users to review this Privacy Policy periodically.
+                    </p>
+                </div>
+
+                <div class="legal-section" id="sec-17">
+                    <h2>17. CONTACT US</h2>
+                    <p>If you have questions about this Privacy Policy, the information processed by UPIAwaaz, or your privacy rights, please contact us.</p>
+                    <p style="font-weight: 500; color: var(--color-ink-strong); margin-bottom: var(--space-md); font-size: 15px; line-height: 1.8;">
+                        <strong>UPIAwaaz</strong><br>
+                        <strong>Developer:</strong> UPIAwaaz<br>
+                        <strong>Email:</strong> <a href="mailto:himanta820@gmail.com" style="color: var(--accent-blue-deep);">himanta820@gmail.com</a>
+                    </p>
+                    <p style="border-top: 1px solid var(--color-hairline); padding-top: var(--space-md); font-weight: 600; color: var(--color-ink-strong);">
+                        UPIAwaaz — Aapka Pocket SoundBox
+                    </p>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-text">UPIAwaaz</span>
+                    </a>
+                    <p class="footer-tagline">"Aapka Pocket SoundBox" — Voice payment notification alerts for smart Indian merchants.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="index.html#features">Features</a></li>
+                        <li><a href="index.html#demo">Live Demo</a></li>
+                        <li><a href="index.html#download">Download</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Legal & Support</h4>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="mailto:himanta820@gmail.com">Contact Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 UPIAwaaz. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Highlight active sidebar link on scroll -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebarLinks = document.querySelectorAll('.sidebar-link');
+            const sections = document.querySelectorAll('.legal-section');
+
+            function highlightNav() {
+                let scrollPosition = window.scrollY + 150;
+                
+                sections.forEach(section => {
+                    const top = section.offsetTop;
+                    const height = section.offsetHeight;
+                    const id = section.getAttribute('id');
+
+                    if (scrollPosition >= top && scrollPosition < top + height) {
+                        sidebarLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', highlightNav);
+            
+            // Sidebar manual clicks
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    sidebarLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
